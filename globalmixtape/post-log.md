@@ -1,3 +1,4 @@
 # Global Mixtape post log
 date | slot | time | category | topic | one-line summary | sources | hashtags
 2026-11-27 | 2 | 18:30 | Humour | Black Friday "maths" receipt | Fake receipt joke: saved $256 by spending $384 on things nobody needed; "I saved so much money, I'm now broke" | Black Friday = day after US Thanksgiving (26 Nov 2026); Cyber Monday 30 Nov 2026 | #Humor #BlackFriday #ShoppingMemes #RelatableMemes #TheGlobalMixtape | buffer 6b09782ae94385a8fda3b47c
+2026-11-27 | slot2 | 19:15 IST | debut | Vanakkam World: more trees than stars; cassette 1963 history; daily tracklist; comment your country | page launch carousel (Black Friday humour post deleted before publishing at owner's request) | Crowther et al. Nature 2015; Philips Museum; The Register 30 Aug 2013; NPR 10 Mar 2021 | none | #DidYouKnow #FunFacts #History #WorldFacts #TheGlobalMixtape
