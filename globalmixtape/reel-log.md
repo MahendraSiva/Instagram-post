@@ -1,0 +1,3 @@
+# Global Mixtape reel log
+date | slot | category | format | topic | hook | palette | fonts | sources
+2026-11-27 | evening | Relationship & body science | 3-fact explainer + end card, 24s | What love does to your body: butterflies = adrenaline, love lights up dopamine reward system, takotsubo 'broken heart syndrome' | Your stomach doesn't have butterflies. It has adrenaline. | plum night / coral / mint / sun yellow | Fraunces 900 + Space Grotesk | The Conversation & RNZ (butterflies, fight-or-flight); Aron et al. J Neurophysiol 2005 (reward system); Harvard Health & Mayo Clinic (takotsubo, Japan 1990)

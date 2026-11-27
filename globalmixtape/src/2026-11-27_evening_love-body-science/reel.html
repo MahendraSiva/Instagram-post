@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fr;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Fr;src:url(node_modules/@fontsource/fraunces/files/fraunces-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:SG;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+ background:radial-gradient(circle at 50% 35%,#3a1458 0%,#1b0b2e 55%,#0f0620 100%);color:#fff4e6;font-family:SG}
+.a{position:absolute;left:120px;width:840px;opacity:0;will-change:transform,opacity}
+.c{text-align:center}
+.tag{font:700 44px SG;letter-spacing:6px;text-transform:uppercase;color:#5ff2c6}
+.h{font:900 104px/1.02 Fr;letter-spacing:-1px}
+.h2{font:900 88px/1.05 Fr}
+.b{font:500 58px/1.22 SG}
+.coral{color:#ff5e7e}.mint{color:#5ff2c6}.sun{color:#ffd166}
+.pill{display:inline-block;background:#ff5e7e;color:#1b0b2e;padding:6px 26px;border-radius:60px}
+#bar{position:absolute;left:120px;top:205px;width:840px;height:10px;border-radius:10px;background:rgba(255,244,230,.15)}
+#barf{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#5ff2c6,#ff5e7e)}
+#wm{position:absolute;right:120px;top:140px;font:700 34px SG;color:rgba(255,244,230,.75);display:flex;align-items:center;gap:12px}
+#glow{position:absolute;width:900px;height:900px;left:90px;top:520px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,94,126,.28),rgba(255,94,126,0) 65%)}
+svg{overflow:visible}
+</style></head><body>
+<div id="stage">
+<div id="glow"></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="wm"><svg width="44" height="30" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="5" fill="none" stroke="#fff4e6" stroke-width="2.5"/><circle cx="14" cy="14" r="6" fill="#5ff2c6"/><circle cx="30" cy="14" r="6" fill="#ff5e7e"/></svg>@theglobalmixtape</div>
+
+<!-- butterflies layer -->
+<svg id="flies" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+
+<!-- S1 hook 0-4.2 -->
+<div class="a c tag" style="top:330px" data-s="0" data-e="4.2" data-d="0" data-fx="pop">Body science · Friday</div>
+<div class="a c h" style="top:450px" data-s="0" data-e="4.2" data-d="0.1" data-fx="pop">Your stomach doesn't have <span class="coral">butterflies.</span></div>
+<div class="a c h" style="top:1050px" data-s="0" data-e="4.2" data-d="1.3" data-fx="pop"><span class="pill">It has</span><br><span class="mint">ADRENALINE.</span></div>
+
+<!-- S2 butterflies 4.2-9.2 -->
+<div class="a tag" style="top:330px" data-s="4.2" data-e="9.2" data-d="0" data-fx="left">Fact 1 · The flutter</div>
+<div class="a h2" style="top:420px" data-s="4.2" data-e="9.2" data-d="0.1" data-fx="left">Nerves or a crush = <span class="coral">fight-or-flight.</span></div>
+<div class="a" style="top:740px;height:420px" data-s="4.2" data-e="9.2" data-d="0.4" data-fx="pop">
+ <svg width="840" height="420" viewBox="0 0 840 420">
+  <path d="M330 90 C250 90 230 200 280 260 C330 330 470 340 520 280 C570 220 540 130 470 140 C430 145 420 190 390 180 C360 170 380 90 330 90Z" fill="#ff5e7e" opacity=".9"/>
+  <text x="400" y="235" font-family="SG" font-weight="700" font-size="40" fill="#1b0b2e" text-anchor="middle">GUT</text>
+  <g id="arrows" stroke="#5ff2c6" stroke-width="14" stroke-linecap="round" fill="none">
+   <path d="M560 200 L720 120"/><path d="M690 112 L725 118 L708 150"/>
+   <path d="M240 210 L110 120"/><path d="M110 152 L105 116 L140 112"/>
+  </g>
+  <text x="720" y="90" font-family="SG" font-weight="700" font-size="36" fill="#5ff2c6" text-anchor="middle">to muscles</text>
+  <text x="110" y="90" font-family="SG" font-weight="700" font-size="36" fill="#5ff2c6" text-anchor="middle">to muscles</text>
+ </svg></div>
+<div class="a b" style="top:1200px" data-s="4.2" data-e="9.2" data-d="1.0" data-fx="up">Blood rushes <b class="mint">away from your gut</b>. That's the flutter.</div>
+
+<!-- S3 reward 9.2-14.2 -->
+<div class="a tag" style="top:330px" data-s="9.2" data-e="14.2" data-d="0" data-fx="left">Fact 2 · The high</div>
+<div class="a h2" style="top:420px" data-s="9.2" data-e="14.2" data-d="0.1" data-fx="left">New love lights up your brain's <span class="sun">reward system.</span></div>
+<div class="a" style="top:790px;height:380px" data-s="9.2" data-e="14.2" data-d="0.4" data-fx="pop">
+ <svg width="840" height="380" viewBox="0 0 840 380">
+  <path d="M290 300 C200 300 170 220 200 170 C180 110 240 60 300 80 C330 30 420 30 450 70 C500 40 580 60 590 120 C650 140 660 230 610 270 C600 310 540 320 500 300 Z" fill="#7b4bd1"/>
+  <path d="M300 130 C330 160 300 200 340 220 M420 90 C400 150 460 170 430 230 M520 130 C490 170 550 200 520 250" stroke="#c9b3ff" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g id="spark" fill="#ffd166">
+   <path d="M410 200 l14 34 34 14 -34 14 -14 34 -14 -34 -34 -14 34 -14z"/>
+   <path d="M660 90 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+   <path d="M160 110 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+  </g>
+ </svg></div>
+<div class="a b" style="top:1210px" data-s="9.2" data-e="14.2" data-d="1.0" data-fx="up">The same <b class="sun">dopamine</b> circuits that chase rewards.</div>
+
+<!-- S4 broken heart 14.2-19.4 -->
+<div class="a tag" style="top:330px" data-s="14.2" data-e="19.4" data-d="0" data-fx="left">Fact 3 · The plot twist</div>
+<div class="a h2" style="top:420px" data-s="14.2" data-e="19.4" data-d="0.1" data-fx="left"><span class="coral">"Broken heart syndrome"</span> is real.</div>
+<div class="a c" style="top:720px;height:380px" data-s="14.2" data-e="19.4" data-d="0.4" data-fx="pop">
+ <svg width="840" height="380" viewBox="0 0 840 380">
+  <g id="heartL"><path d="M420 350 L230 170 C170 110 210 20 300 30 C350 35 400 70 420 110 L400 170 L440 220 L405 280 Z" fill="#ff5e7e"/></g>
+  <g id="heartR"><path d="M420 350 L610 170 C670 110 630 20 540 30 C490 35 440 70 420 110 L400 170 L440 220 L405 280 Z" fill="#ff7f97"/></g>
+ </svg></div>
+<div class="a b" style="top:1130px" data-s="14.2" data-e="19.4" data-d="1.0" data-fx="up">Extreme stress can briefly weaken the heart (<b class="mint">takotsubo</b>, Japan 1990). Most people recover.</div>
+
+<!-- S5 end 19.4-24 -->
+<div class="a c h" style="top:400px" data-s="19.4" data-e="99" data-d="0" data-fx="pop">Love is a <span class="coral" style="white-space:nowrap">full-body</span> event.</div>
+<div class="a c" style="top:760px;height:300px" data-s="19.4" data-e="99" data-d="0.5" data-fx="pop">
+ <svg width="840" height="300" viewBox="0 0 840 300">
+  <rect x="180" y="20" width="480" height="260" rx="34" fill="#fff4e6"/>
+  <rect x="220" y="60" width="400" height="120" rx="20" fill="#1b0b2e"/>
+  <g id="reelL"><circle cx="320" cy="120" r="46" fill="#5ff2c6"/><path d="M290 105 Q320 95 350 110 M285 130 Q320 145 355 128 M320 74 L320 166" stroke="#1b0b2e" stroke-width="6" fill="none"/></g>
+  <g id="reelR"><circle cx="520" cy="120" r="46" fill="#ff5e7e"/><path d="M490 105 Q520 95 550 110 M485 130 Q520 145 555 128 M520 74 L520 166" stroke="#1b0b2e" stroke-width="6" fill="none"/></g>
+  <text x="420" y="245" font-family="Fr" font-weight="900" font-size="32" fill="#1b0b2e" text-anchor="middle">THE GLOBAL MIXTAPE</text>
+ </svg></div>
+<div class="a c b" style="top:1130px" data-s="19.4" data-e="99" data-d="1.0" data-fx="up">Follow <b class="mint">@theglobalmixtape</b><br>for your daily world mix</div>
+</div>
+<script>
+const T=24;
+const els=[...document.querySelectorAll('.a')];
+const flies=document.getElementById('flies');
+const N=9, fl=[];
+for(let i=0;i<N;i++){const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ const col=['#ff5e7e','#5ff2c6','#ffd166'][i%3];
+ g.innerHTML=`<path class="w1" d="M0 0 C-40 -50 -70 -10 -40 15 C-25 28 -8 12 0 0Z" fill="${col}"/><path class="w2" d="M0 0 C40 -50 70 -10 40 15 C25 28 8 12 0 0Z" fill="${col}"/><rect x="-3" y="-14" width="6" height="34" rx="3" fill="#fff4e6"/>`;
+ flies.appendChild(g);fl.push({g,ph:i*0.7,x:((i*131)%1080),y:800+((i*61)%230)});}
+const cl=v=>Math.max(0,Math.min(1,v));
+const eo=p=>1-Math.pow(1-p,3);
+const back=p=>{const c=1.7;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+function render(t){
+ document.getElementById('barf').style.width=(cl(t/T)*100)+'%';
+ for(const e of els){const s=+e.dataset.s,en=+e.dataset.e,d=+e.dataset.d,fx=e.dataset.fx;
+  const p=cl((t-s-d)/0.5), o=cl((en-t)/0.3);
+  let tr='';
+  if(fx==='pop')tr=`scale(${0.6+0.4*back(p)})`;
+  else if(fx==='left')tr=`translateX(${(1-eo(p))*-120}px)`;
+  else tr=`translateY(${(1-eo(p))*80}px)`;
+  if(o<1)tr+=` translateY(${(1-o)*-40}px)`;
+  e.style.opacity=eo(p)*o; e.style.transform=tr;}
+ // butterflies: visible in S1 and early S2, fly upward
+ const fo=cl((9.2-t)/0.4)*cl((t-0.8)/0.6);
+ fl.forEach((f,i)=>{const yy=f.y+Math.sin(t*2.5+f.ph)*40; const xx=((f.x+t*110)%1180)-50;
+  const flap=0.35+0.65*Math.abs(Math.sin(t*14+f.ph));
+  f.g.setAttribute('transform',`translate(${xx},${yy}) rotate(${Math.sin(t*3+f.ph)*20})`);
+  f.g.querySelector('.w1').setAttribute('transform',`scale(${flap},1)`);
+  f.g.querySelector('.w2').setAttribute('transform',`scale(${flap},1)`);
+  f.g.style.opacity=cl((4.0-t)/0.3)*cl((t-0.6)/0.5);});
+ const ar=document.getElementById('arrows'); ar.style.opacity=0.5+0.5*Math.abs(Math.sin(t*4));
+ const sp=document.getElementById('spark'); sp.setAttribute('transform',`translate(420,250) scale(${1+0.15*Math.sin(t*6)}) translate(-420,-250)`);
+ // heart cracks open then mends
+ const lt=t-14.2; const gap=lt<0?0:(lt<1.6?eo(cl((lt-0.5)/0.8))*40:40*(1-eo(cl((lt-2.6)/1))));
+ document.getElementById('heartL').setAttribute('transform',`translate(${-gap},0) rotate(${-gap/6} 420 350)`);
+ document.getElementById('heartR').setAttribute('transform',`translate(${gap},0) rotate(${gap/6} 420 350)`);
+ const rr=t*120; document.getElementById('reelL').setAttribute('transform',`rotate(${rr} 320 120)`);
+ document.getElementById('reelR').setAttribute('transform',`rotate(${rr} 520 120)`);
+ document.getElementById('glow').style.transform=`scale(${1+0.06*Math.sin(t*2.2)})`;
+}
+window.render=render; render(0);
+</script></body></html>
