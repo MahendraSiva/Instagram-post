@@ -1,3 +1,4 @@
 # Instagram post log
 date | slot | time | topic | one-line summary | sources | tags
 2026-11-25 | 5 | 21:00 | TN investment: 2nd VETTRI Investment & Conversion Conclave | 78 MoUs, Rs 58,214 cr, 65,786 projected jobs; 8 backward districts get Rs 17,413 cr; citizen suggestion: public MoU-to-ground tracker | Guidance Tamil Nadu (X, 25 Nov 2026); DT Next 25 Nov 2026; UNI 25 Nov 2026 | none (no verified IG handles)
+2026-11-27 | 4 | 18:30 | Culture: 27th Hornbill Festival, Nagaland (upcoming 1-10 Dec 2026) | 10-day Festival of Festivals at Naga Heritage Village, Kisama (12 km from Kohima); 17 major tribes, 300+ events, Drum TAO (Japan) at Hornbill Music Festival; opens on Statehood Day | DD News/IANS (14 Oct 2026, updated 27 Nov 2026); GKToday 17 Nov 2026; Time Out India 16 Sep 2026; tourism.nagaland.gov.in | @nagalandtourism
