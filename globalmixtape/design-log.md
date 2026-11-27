@@ -1,0 +1,3 @@
+# Global Mixtape design log
+date | slot | category | layout | palette | background | fonts | illustration style
+2026-11-27 | 2 | Humour (Black Friday) | shop receipt: pill date tag, giant 2-line headline, tilted thermal receipt with zigzag edges + barcode, right column cart illustration + marker quote, tilted sticker card, sale tape band, black footer | hot pink #ff2e88, yellow #ffd400, aqua #00e0c6, violet #7b5cff, black, off-white paper | hot pink with faint diagonal stripes | Bebas Neue + Space Mono + Permanent Marker + Poppins | flat bold-outline cartoon (overflowing shopping cart, boxes, -70% price tag)
