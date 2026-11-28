@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Righteous;src:url(node_modules/@fontsource/righteous/files/righteous-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:400;src:url(node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:DM;font-weight:700;src:url(node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:DM;font-weight:800;src:url(node_modules/@fontsource/dm-sans/files/dm-sans-latin-800-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+:root{--cream:#FFF4E0;--mango:#FFB627;--chili:#E63A2E;--teal:#0F8B8D;--choc:#3B1F14;--pink:#F7A8B8}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#FFF8EA 0%,#FFE7B8 55%,#FFC96B 100%)}
+#world{position:absolute;inset:-30px}
+.sc{position:absolute;inset:30px;opacity:0}
+.T{font-family:Righteous;color:var(--choc);line-height:1}
+.B{font-family:DM;font-weight:800;color:var(--choc)}
+.H{font-family:Caveat;font-weight:700;color:var(--chili)}
+.c{position:absolute;left:120px;right:120px;text-align:center}
+.cap{position:absolute;left:120px;right:120px;text-align:center;font-family:DM;font-weight:800;font-size:64px;color:#fff;line-height:1.32}
+.cap span{background:var(--choc);padding:8px 22px;border-radius:18px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap em{font-style:normal;color:var(--mango)}
+.pill{display:inline-block;font-family:DM;font-weight:800;font-size:40px;padding:14px 30px;border-radius:60px;letter-spacing:1px}
+.card{position:absolute;background:#fff;border-radius:30px;box-shadow:0 18px 40px rgba(59,31,20,.18);padding:22px 30px}
+#hud{position:absolute;inset:0;pointer-events:none}
+.corner{position:absolute;width:90px;height:90px;border-color:rgba(255,255,255,.95);border-style:solid;border-width:0}
+#rec{position:absolute;left:130px;top:292px;font-family:DM;font-weight:800;font-size:34px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#rec i{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ff2d2d;margin-right:12px;vertical-align:-2px}
+#ts{position:absolute;left:130px;top:340px;font-family:DM;font-weight:700;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#day{position:absolute;right:130px;top:292px;font-family:DM;font-weight:800;font-size:30px;color:#fff;background:rgba(59,31,20,.55);padding:8px 18px;border-radius:30px}
+#wm{position:absolute;left:130px;top:1490px;font-family:DM;font-weight:700;font-size:30px;color:rgba(59,31,20,.55)}
+#prog{position:absolute;left:120px;top:258px;height:8px;width:840px;background:rgba(59,31,20,.15);border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mango),var(--chili))}
+#cam{position:absolute;left:740px;top:1235px;width:230px;height:230px;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 12px 30px rgba(59,31,20,.3);background:linear-gradient(#FFD27A,#F59E3D);opacity:0}
+#cam svg{position:absolute;left:-65px;top:-58px}
+#frost{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(255,255,255,0) 45%,rgba(200,235,255,.85) 100%)}
+</style></head><body><div id="stage">
+<div id="world">
+
+<!-- S1 hook / intro sting -->
+<div class="sc" id="s1">
+  <svg id="plate" style="position:absolute;left:190px;top:470px" width="700" height="700" viewBox="0 0 700 700"><circle cx="350" cy="350" r="330" fill="#fff"/><circle cx="350" cy="350" r="330" fill="none" stroke="#FFB627" stroke-width="18" stroke-dasharray="30 22"/><circle cx="350" cy="350" r="250" fill="#FFF4E0"/></svg>
+  <div id="m1" style="position:absolute;left:240px;top:520px"></div>
+  <div class="c" id="badge1" style="top:395px"><span class="pill" style="background:var(--chili);color:#fff">MUSICA'S FOOD REVIEWS · EP 1</span></div>
+  <div class="cap" id="c1a" style="top:1250px"><span>A drink named...<br><em>COOL HEART?</em></span></div>
+  <div class="cap" id="c1b" style="top:1250px;opacity:0"><span>Mine's already cool.<br><em>But okay.</em></span></div>
+</div>
+
+<!-- S2 Madurai map pin -->
+<div class="sc" id="s2">
+  <div class="c T" style="top:400px;font-size:84px">DAY 1 · <span style="color:var(--chili)">MADURAI</span></div>
+  <div class="c B" style="top:500px;font-size:40px;opacity:.75">south Tamil Nadu, India</div>
+  <svg id="map" style="position:absolute;left:150px;top:580px" width="780" height="640" viewBox="0 0 780 640">
+    <rect x="0" y="0" width="780" height="640" rx="40" fill="#F4E3C1"/>
+    <g stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"><path d="M0 200 L780 260"/><path d="M220 0 L300 640"/><path d="M560 0 L470 640"/><path d="M0 470 Q390 400 780 520"/></g>
+    <path id="river" d="M-10 330 Q120 290 240 340 T480 330 T790 300" stroke="#5BB8D6" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <text x="620" y="290" font-family="Caveat" font-weight="700" font-size="34" fill="#2E7E9A">Vaigai river</text>
+    <g fill="#E9C98E"><rect x="80" y="60" width="90" height="90" rx="14"/><rect x="620" y="70" width="110" height="80" rx="14"/><rect x="90" y="520" width="100" height="80" rx="14"/><rect x="600" y="540" width="120" height="70" rx="14"/></g>
+    <g id="temple" transform="translate(330,150)"><path d="M20 160 L40 20 L80 20 L100 160Z" fill="#E87D3E"/><rect x="30" y="0" width="60" height="22" rx="6" fill="#C9542A"/><g fill="#FFD27A"><rect x="45" y="50" width="30" height="8"/><rect x="40" y="85" width="40" height="8"/><rect x="35" y="120" width="50" height="8"/></g></g>
+  </svg>
+  <svg id="pin" style="position:absolute;left:470px;top:660px" width="140" height="190" viewBox="0 0 140 190"><path d="M70 185 C20 120 5 95 5 65 A65 65 0 0 1 135 65 C135 95 120 120 70 185Z" fill="#E63A2E"/><circle cx="70" cy="65" r="26" fill="#fff"/></svg>
+  <div class="card" id="therm" style="left:690px;top:1040px;transform:rotate(4deg)"><div class="B" style="font-size:34px">NOVEMBER</div><div class="B" style="font-size:44px;color:var(--chili)">still HOT</div></div>
+  <div class="cap" id="c2" style="right:330px;font-size:58px;top:1290px"><span>Winter?<br><em>Never heard of her.</em></span></div>
+</div>
+
+<!-- S3 name -->
+<div class="sc" id="s3">
+  <div class="c H" style="top:380px;font-size:60px">Madurai's signature drink</div>
+  <div class="c T" id="jt" style="top:460px;font-size:118px;color:var(--chili)">JIGARTHANDA</div>
+  <div id="g3" style="position:absolute;left:390px;top:620px"></div>
+  <div class="card" id="k1" style="left:130px;top:1170px;width:390px;text-align:center"><div class="T" style="font-size:66px">JIGAR</div><div class="B" style="font-size:44px;color:var(--chili)">= heart</div></div>
+  <div class="card" id="k2" style="left:560px;top:1170px;width:390px;text-align:center"><div class="T" style="font-size:66px">THANDA</div><div class="B" style="font-size:44px;color:var(--teal)">= cool</div></div>
+  <div class="c B" id="urdu" style="top:1400px;font-size:44px">an Urdu name · <span style="color:var(--chili)">"cool heart"</span></div>
+</div>
+
+<!-- S4 inside -->
+<div class="sc" id="s4">
+  <div class="c T" style="top:390px;font-size:92px">WHAT'S <span style="color:var(--chili)">INSIDE</span></div>
+  <div id="g4" style="position:absolute;left:120px;top:540px"></div>
+  <div class="card L" id="l0" style="left:520px;top:600px"><div class="B" style="font-size:48px">chilled milk</div></div>
+  <div class="card L" id="l1" style="left:520px;top:740px"><div class="B" style="font-size:48px">khoya</div><div class="B" style="font-size:30px;opacity:.6;font-weight:700">slow-cooked milk solids</div></div>
+  <div class="card L" id="l2" style="left:520px;top:910px"><div class="B" style="font-size:48px;color:#B4234B">nannari syrup</div><div class="B" style="font-size:30px;opacity:.6;font-weight:700">from sarsaparilla root</div></div>
+  <div class="card L" id="l3" style="left:520px;top:1080px"><div class="B" style="font-size:48px;color:#B5761E">almond gum</div><div class="B" style="font-size:30px;opacity:.6;font-weight:700">chewy, jelly-like</div></div>
+  <div class="cap" id="c4" style="right:330px;font-size:58px;top:1300px;opacity:0"><span>Jelly that <em>joined a gym.</em></span></div>
+  <svg id="dumb" style="position:absolute;left:300px;top:1215px;opacity:0" width="140" height="70" viewBox="0 0 140 70"><rect x="10" y="10" width="22" height="50" rx="6" fill="#3B1F14"/><rect x="108" y="10" width="22" height="50" rx="6" fill="#3B1F14"/><rect x="30" y="29" width="80" height="12" rx="6" fill="#B5761E"/></svg>
+</div>
+
+<!-- S5 crown -->
+<div class="sc" id="s5">
+  <div class="c T" style="top:390px;font-size:88px">THE <span style="color:var(--chili)">TOPPING</span></div>
+  <div id="g5" style="position:absolute;left:390px;top:700px"></div>
+  <svg id="scoop" style="position:absolute;left:400px;top:560px" width="280" height="200" viewBox="0 0 280 200"><path d="M20 150 Q10 60 90 40 Q140 0 190 40 Q270 60 260 150 Q240 130 210 150 Q180 125 150 150 Q120 125 90 150 Q60 128 20 150Z" fill="#FFF6DD" stroke="#EAD6A6" stroke-width="6"/><circle cx="100" cy="85" r="8" fill="#F7A8B8"/><circle cx="170" cy="70" r="7" fill="#B4234B"/></svg>
+  <svg id="crown" style="position:absolute;left:450px;top:440px" width="180" height="140" viewBox="0 0 180 140"><path d="M10 120 L20 30 L60 80 L90 10 L120 80 L160 30 L170 120Z" fill="#FFC93C" stroke="#C98A12" stroke-width="6" stroke-linejoin="round"/><circle cx="90" cy="95" r="12" fill="#E63A2E"/><circle cx="45" cy="100" r="8" fill="#0F8B8D"/><circle cx="135" cy="100" r="8" fill="#0F8B8D"/></svg>
+  <div class="cap" id="c5" style="right:330px;font-size:58px;top:1330px"><span>A drink this extra<br>deserves a <em>CROWN.</em></span></div>
+</div>
+
+<!-- S6 taste test -->
+<div class="sc" id="s6">
+  <div class="c T" style="top:390px;font-size:96px">TASTE <span style="color:var(--chili)">TEST</span></div>
+  <div id="m6" style="position:absolute;left:150px;top:500px"></div>
+  <div id="g6" style="position:absolute;left:640px;top:820px"></div>
+  <svg id="hearts" style="position:absolute;left:120px;top:480px;opacity:0" width="840" height="700" viewBox="0 0 840 700"></svg>
+  <div class="cap" id="c6a" style="top:1290px"><span>That is a<br><em>HUG IN A GLASS.</em></span></div>
+  <div class="cap" id="c6b" style="top:1290px;opacity:0"><span>Brain freeze...<br><em>but make it fashion.</em></span></div>
+</div>
+
+<!-- S7 score -->
+<div class="sc" id="s7">
+  <div class="c T" style="top:390px;font-size:84px">MUSICA'S <span style="color:var(--chili)">SCORE</span></div>
+  <div class="c T" style="top:500px;font-size:300px;color:var(--chili)"><span id="sc">0.0</span></div>
+  <div class="c T" style="top:800px;font-size:90px">out of 10</div>
+  <div id="glasses" style="position:absolute;left:150px;top:960px;width:780px;display:flex;justify-content:space-between"></div>
+  <div class="card" id="half" style="left:560px;top:1120px;transform:rotate(-3deg)"><div class="H" style="font-size:50px">-0.5: finished too fast</div></div>
+  <svg id="stamp" style="position:absolute;left:170px;top:1230px;opacity:0" width="380" height="200" viewBox="0 0 380 200"><rect x="10" y="10" width="360" height="180" rx="30" fill="none" stroke="#E63A2E" stroke-width="10"/><text x="190" y="88" text-anchor="middle" font-family="Righteous" font-size="56" fill="#E63A2E">MUSICA</text><text x="190" y="150" text-anchor="middle" font-family="Righteous" font-size="56" fill="#E63A2E">APPROVED</text></svg>
+</div>
+
+<!-- S8 end card -->
+<div class="sc" id="s8">
+  <div class="c" style="top:380px"><span class="pill" style="background:var(--teal);color:#fff">NEXT TUESDAY · EP 2</span></div>
+  <div class="c T" id="next" style="top:480px;font-size:104px;color:var(--chili)">Tirunelveli<br>Halwa</div>
+  <div class="c H" style="top:720px;font-size:58px">the sweet that sticks to your soul</div>
+  <svg id="logo" style="position:absolute;left:340px;top:830px" width="400" height="270" viewBox="0 0 400 270">
+    <rect x="10" y="10" width="380" height="250" rx="30" fill="#3B1F14" stroke="#FFB627" stroke-width="8"/>
+    <rect x="50" y="45" width="300" height="70" rx="12" fill="#FFB627"/>
+    <text x="200" y="92" text-anchor="middle" font-family="DM" font-weight="800" font-size="30" fill="#3B1F14">GLOBAL MIXTAPE</text>
+    <g id="reelL"><circle cx="120" cy="175" r="48" fill="#1d6fd8"/><path d="M80 160 Q105 150 120 170 Q140 190 160 180 M85 195 Q110 185 130 200 M100 135 Q120 150 145 140" stroke="#3ddc84" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="120" cy="175" r="48" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g id="reelR"><circle cx="280" cy="175" r="48" fill="#1d6fd8"/><path d="M240 160 Q265 150 280 170 Q300 190 320 180 M245 195 Q270 185 290 200 M260 135 Q280 150 305 140" stroke="#3ddc84" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="280" cy="175" r="48" fill="none" stroke="#fff" stroke-width="4"/></g>
+  </svg>
+  <div class="cap" id="c8" style="top:1150px"><span>Where should I eat<br>next? <em>Comment.</em></span></div>
+  <div class="c B" style="top:1360px;font-size:56px">Follow <span style="color:var(--chili)">@theglobalmixtape</span></div>
+</div>
+
+</div>
+<div id="frost"></div>
+<div id="hud">
+  <div class="corner" style="left:110px;top:240px;border-left-width:8px;border-top-width:8px;border-radius:24px 0 0 0;display:none"></div>
+  <div class="corner" style="left:100px;top:1440px;border-left-width:8px;border-bottom-width:8px;border-radius:0 0 0 24px"></div>
+  <div class="corner" style="right:100px;top:1440px;border-right-width:8px;border-bottom-width:8px;border-radius:0 0 24px 0"></div>
+  <div id="prog"><i id="pb"></i></div>
+  <div id="rec"><i id="dot"></i>REC</div>
+  <div id="ts">16:02:00</div>
+  <div id="day">DAY 1 · MADURAI</div>
+  <div id="cam"></div>
+  <div id="wm">@theglobalmixtape</div>
+</div>
+</div>
+<script src="vdata.js"></script>
+<script>
+const S=VD.starts, D=VD.durs, TOT=VD.total, E=S.map((s,i)=>s+D[i]);
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const bounce=x=>{x=cl(x);if(x<1/2.75)return 7.5625*x*x;if(x<2/2.75)return 7.5625*(x-=1.5/2.75)*x+.75;if(x<2.5/2.75)return 7.5625*(x-=2.25/2.75)*x+.9375;return 7.5625*(x-=2.625/2.75)*x+.984375};
+
+// ---------- MUSICA (see characters.md) ----------
+function musica(o){
+  const m=o.mouth||0, bl=o.blink, wow=o.wow, t=o.t||0, sh=o.shades||0, sc=o.scale||1;
+  const sw=Math.sin(t*3.2)*7;
+  const eyeRy=bl?2:(wow?22:17);
+  const mouth = m>0.06
+    ? `<ellipse cx="300" cy="388" rx="${26+m*8}" ry="${5+m*20}" fill="#5a1620"/><path d="M${276-m*6} ${384-m*12} Q300 ${378-m*14} ${324+m*6} ${384-m*12}" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><ellipse cx="300" cy="388" rx="${28+m*8}" ry="${7+m*20}" fill="none" stroke="#B8323F" stroke-width="7"/>`
+    : (wow?`<ellipse cx="300" cy="388" rx="16" ry="18" fill="#5a1620" stroke="#B8323F" stroke-width="7"/>`
+          :`<path d="M268 382 Q300 404 332 382" fill="none" stroke="#B8323F" stroke-width="9" stroke-linecap="round"/><path d="M272 382 Q300 390 328 382" fill="none" stroke="#9c2734" stroke-width="3"/>`);
+  const eye=(cx,dir)=>`<g><ellipse cx="${cx}" cy="292" rx="26" ry="${eyeRy}" fill="#fff"/>${bl?'':`<circle cx="${cx+2}" cy="293" r="${wow?14:12}" fill="#3a2215"/><circle cx="${cx+2}" cy="293" r="6" fill="#120806"/><circle cx="${cx+7}" cy="287" r="4" fill="#fff"/>`}
+    <path d="M${cx-30} ${292-eyeRy+3} Q${cx} ${292-eyeRy-8} ${cx+30} ${292-eyeRy+3} L${cx+30+dir*0} ${292-eyeRy+3}" fill="none" stroke="#120806" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${cx+dir*28} ${292-eyeRy+5} l${dir*14} -9" stroke="#120806" stroke-width="6" stroke-linecap="round"/></g>`;
+  const jh=(x)=>`<g transform="rotate(${sw} ${x} 330)"><circle cx="${x}" cy="335" r="7" fill="#E8B23A"/><path d="M${x-20} 372 Q${x} 336 ${x+20} 372Z" fill="#E8B23A" stroke="#B9851A" stroke-width="3"/><g fill="#E8B23A"><circle cx="${x-16}" cy="380" r="4"/><circle cx="${x-5}" cy="384" r="4"/><circle cx="${x+6}" cy="384" r="4"/><circle cx="${x+17}" cy="380" r="4"/></g></g>`;
+  const shY = 150 + sh*137; const shS=0.78+0.22*sh;
+  return `<svg width="${600*sc}" height="${720*sc}" viewBox="0 0 600 720">
+  <path d="M170 250 Q150 90 300 90 Q450 90 430 250 Q450 420 470 560 Q500 640 440 700 L160 700 Q100 640 130 560 Q150 420 170 250Z" fill="#1a0f14"/>
+  <path d="M135 560 Q110 620 150 690" stroke="#2c1a22" stroke-width="10" fill="none"/><path d="M465 560 Q490 620 450 690" stroke="#2c1a22" stroke-width="10" fill="none"/>
+  <rect x="262" y="410" width="76" height="90" fill="#b07048"/>
+  <path d="M120 720 Q130 520 300 500 Q470 520 480 720Z" fill="#F2B233"/>
+  <path d="M250 500 Q300 560 350 500" fill="#b07048"/><path d="M250 500 Q300 566 350 500" fill="none" stroke="#C98A12" stroke-width="8"/>
+  <g fill="#C98A12" opacity=".55"><circle cx="190" cy="610" r="7"/><circle cx="230" cy="660" r="7"/><circle cx="380" cy="640" r="7"/><circle cx="420" cy="600" r="7"/></g>
+  <path d="M330 505 Q420 520 450 720 L390 720 Q380 580 330 520Z" fill="#0F8B8D"/><path d="M340 512 Q410 540 425 720" stroke="#0a6567" stroke-width="5" fill="none"/>
+  <ellipse cx="300" cy="295" rx="122" ry="148" fill="#c4855a"/>
+  <ellipse cx="180" cy="305" rx="16" ry="28" fill="#b87650"/><ellipse cx="420" cy="305" rx="16" ry="28" fill="#b87650"/>
+  ${jh(180)}${jh(420)}
+  <path d="M176 270 Q170 140 300 135 Q420 132 428 260 Q400 175 330 168 Q250 200 176 270Z" fill="#1a0f14"/>
+  <path d="M300 140 Q230 150 205 240" stroke="#3a2530" stroke-width="6" fill="none"/>
+  <path d="M240 258 Q262 244 286 254" stroke="#1a0f14" stroke-width="9" fill="none" stroke-linecap="round" transform="translate(0 ${wow?-10:0})"/>
+  <path d="M314 254 Q338 244 360 258" stroke="#1a0f14" stroke-width="9" fill="none" stroke-linecap="round" transform="translate(0 ${wow?-10:0})"/>
+  ${eye(262,-1)}${eye(338,1)}
+  <path d="M300 300 Q292 336 286 345 Q300 352 312 345" fill="none" stroke="#9a5f3d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="314" cy="344" r="3.5" fill="#E8B23A"/>
+  <ellipse cx="228" cy="352" rx="26" ry="14" fill="#e0707a" opacity=".28"/><ellipse cx="372" cy="352" rx="26" ry="14" fill="#e0707a" opacity=".28"/>
+  ${mouth}
+  <g transform="translate(300 ${shY-175+176}) scale(${shS}) translate(-300 -176)"><rect x="214" y="150" width="78" height="52" rx="22" fill="#2a1a1f" stroke="#E63A2E" stroke-width="6"/><rect x="308" y="150" width="78" height="52" rx="22" fill="#2a1a1f" stroke="#E63A2E" stroke-width="6"/><path d="M292 172 Q300 164 308 172" stroke="#E63A2E" stroke-width="6" fill="none"/><path d="M226 162 l20 0" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/></g>
+  </svg>`;
+}
+// ---------- GLASS ----------
+function glass(p, o={}){
+  // p: fill progress 0..1 for [milk,khoya,syrup,gum]
+  const W=300,H=520, top=40, bot=500;
+  const lay=[[ '#F3E6CF',0.40],['#E7C08A',0.16],['#C2486B',0.16],['#F2D9A0',0.14]];
+  let y=bot, out='';
+  // syrup at bottom, gum, then milk, khoya top
+  const order=[2,3,0,1];
+  for(const i of order){const h=(bot-top-20)*lay[i][1]*cl(p[i]); y-=h; if(h>0.5) out+=`<rect x="34" y="${y}" width="232" height="${h+1}" fill="${lay[i][0]}"/>`;
+    if(i==3&&h>2){for(let k=0;k<9;k++){out+=`<ellipse cx="${60+(k*27)%200}" cy="${y+8+(k*13)%Math.max(4,h-12)}" rx="11" ry="7" fill="#fff" opacity=".55"/>`}}}
+  return `<svg width="${W}" height="${H}" viewBox="0 0 300 520"><defs><clipPath id="gc${o.id||''}"><path d="M30 40 L270 40 L250 500 L50 500Z"/></clipPath></defs>
+  <g clip-path="url(#gc${o.id||''})"><rect x="0" y="0" width="300" height="520" fill="#ffffff" opacity=".35"/>${out}</g>
+  <path d="M30 40 L270 40 L250 500 L50 500Z" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M30 40 L270 40 L250 500 L50 500Z" fill="none" stroke="rgba(59,31,20,.35)" stroke-width="3"/>
+  <path d="M62 70 L80 470" stroke="#fff" stroke-width="12" opacity=".6" stroke-linecap="round"/>
+  ${o.straw?`<path d="M190 480 L230 -40" stroke="#E63A2E" stroke-width="20" stroke-linecap="round"/><path d="M190 480 L230 -40" stroke="#fff" stroke-width="20" stroke-dasharray="22 22" stroke-linecap="butt" opacity=".9"/>`:''}
+  </svg>`;
+}
+// hearts
+let hh='';for(let i=0;i<12;i++){const x=60+(i*137)%720,y=80+(i*211)%520,s=0.6+(i%4)*0.25;hh+=`<path class="ht" data-i="${i}" transform="translate(${x} ${y}) scale(${s})" d="M0 15 C-25 -10 -45 15 0 45 C45 15 25 -10 0 15Z" fill="${i%2?'#E63A2E':'#F7A8B8'}"/>`}
+$('hearts').innerHTML=hh;
+// score glasses
+let gg='';for(let i=0;i<10;i++)gg+=`<svg width="64" height="100" viewBox="0 0 64 100"><path d="M6 6 L58 6 L52 94 L12 94Z" fill="#fff" stroke="#3B1F14" stroke-width="5"/><clipPath id="sg${i}"><path d="M6 6 L58 6 L52 94 L12 94Z"/></clipPath><rect class="sgf" id="sg${i}r" clip-path="url(#sg${i})" x="0" y="100" width="64" height="100" fill="#C2486B"/></svg>`;
+$('glasses').innerHTML=gg;
+
+function vis(id,a,b,t,mode){const el=$(id);const fi=ease((t-a)/0.25), fo=b?1-cl((t-b)/0.2):1; const o=Math.min(fi,fo); el.style.opacity=o;
+  const off=(1-fi)*80; el.style.transform=mode==='up'?`translateY(${off}px)`:`translateX(${off*(1)}px)`; return o>0}
+function pop(id,t0,t){const el=$(id);const k=back((t-t0)/0.35);el.style.opacity=cl((t-t0)/0.12);el.style.transform=(el.dataset.r||'')+` scale(${Math.max(0,k)})`;}
+function speakingEnv(t){const f=Math.round(t*30);const inLine=S.some((s,i)=>t>=s&&t<=E[i]);return inLine?(VD.env[f]||0):0}
+function blinkAt(t){const ph=(t%3.7);return ph<0.12}
+
+window.render=function(t){
+  // handheld shake
+  const sx=Math.sin(t*1.7)*6+Math.sin(t*4.3)*3, sy=Math.cos(t*1.3)*6+Math.sin(t*3.1)*2, zr=1.02+0.01*Math.sin(t*0.8);
+  $('world').style.transform=`translate(${sx}px,${sy}px) scale(${zr})`;
+  $('pb').style.width=(cl(t/TOT)*100)+'%';
+  $('dot').style.opacity=(Math.floor(t*2)%2)?0.25:1;
+  const secs=2+Math.floor(t); $('ts').textContent=`16:02:${String(secs).padStart(2,'0')}`;
+  const env=speakingEnv(t), bl=blinkAt(t);
+  const B=[0,S[1]-0.15,S[2]-0.15,S[3]-0.15,S[4]-0.15,S[5]-0.15,S[6]-0.15,S[7]-0.15,999];
+  // ---- S1
+  if(vis('s1',-1,B[1],t,'up')){
+    const k=back(t/0.45); $('plate').style.transform=`rotate(${(1-cl(t/0.6))*-200}deg) scale(${k})`;
+    $('badge1').style.transform=`scale(${back(t/0.3)})`;
+    $('m1').innerHTML=musica({mouth:env,blink:bl,t,scale:1, wow:t>S[0]+1.9&&t<S[0]+2.6});
+    $('m1').style.transform=`translateY(${(1-ease(t/0.5))*300}px)`;
+    const sw=S[0]+3.55; $('c1a').style.opacity=t<sw?ease((t-S[0]-1.4)/0.2):0; $('c1b').style.opacity=t>=sw?1:0;
+    $('c1b').style.transform=`scale(${back((t-sw)/0.3)})`;
+  }
+  // ---- S2
+  if(vis('s2',B[1],B[2],t,'up')){
+    const p=bounce((t-S[1])/0.8); $('pin').style.transform=`translateY(${(1-p)*-700}px)`;
+    $('river').style.strokeDasharray='900'; $('river').style.strokeDashoffset=900*(1-ease((t-S[1])/1.0));
+    $('therm').dataset.r='rotate(4deg)'; pop('therm',S[1]+1.0,t);
+    $('c2').style.opacity=ease((t-S[1]-1.3)/0.2);
+  }
+  // ---- S3
+  if(vis('s3',B[2],B[3],t,'side')){
+    $('g3').innerHTML=glass([1,1,1,1],{id:'a'}); $('g3').style.transform=`translateY(${(1-back((t-S[2])/0.5))*400}px) rotate(${Math.sin(t*2)*2}deg)`;
+    $('jt').style.letterSpacing=(1-ease((t-S[2])/0.6))*30+'px';
+    pop('k1',S[2]+3.3,t); pop('k2',S[2]+4.3,t); $('urdu').style.opacity=ease((t-S[2]-2.4)/0.3);
+  }
+  // ---- S4
+  if(vis('s4',B[3],B[4],t,'side')){
+    const lt=[S[3]+0.1,S[3]+0.9,S[3]+1.5,S[3]+2.9];
+    const pr=[ease((t-lt[0])/0.7),ease((t-lt[1])/0.5),ease((t-lt[2])/0.6),ease((t-lt[3])/0.6)];
+    $('g4').innerHTML=glass(pr,{id:'b'}); $('g4').style.transform='scale(1.25)'; $('g4').style.transformOrigin='0 0';
+    ['l0','l1','l2','l3'].forEach((id,i)=>pop(id,lt[i],t));
+    const pt=S[3]+3.9; $('c4').style.opacity=ease((t-pt)/0.2); $('c4').style.transform=`scale(${back((t-pt)/0.3)})`;
+    const dt=t-pt-0.2; $('dumb').style.opacity=cl(dt/0.1); $('dumb').style.transform=`translateY(${-Math.abs(Math.sin(dt*8))*30}px)`;
+  }
+  // ---- S5
+  if(vis('s5',B[4],B[5],t,'up')){
+    $('g5').innerHTML=glass([1,1,1,1],{id:'c'});
+    const sp=bounce((t-S[4]-0.3)/0.7); $('scoop').style.transform=`translateY(${(1-sp)*-500 + 120}px)`;
+    const cp=bounce((t-S[4]-1.6)/0.7); $('crown').style.transform=`translateY(${(1-cp)*-600 + 120}px) rotate(${(1-cp)*-30}deg)`; $('crown').style.opacity=t>S[4]+1.6?1:0;
+    $('c5').style.opacity=ease((t-S[4]-0.8)/0.2);
+  }
+  // ---- S6
+  if(vis('s6',B[5],B[6],t,'side')){
+    const wow=t>S[5]+1.0&&t<S[5]+2.6, fashion=S[5]+3.3;
+    const shades=ease((t-fashion)/0.35);
+    $('m6').innerHTML=musica({mouth:env,blink:bl&&!wow,wow,t,scale:1,shades});
+    $('g6').innerHTML=glass([1,1,1,Math.max(0.35,1-(t-S[5])/5)],{id:'d',straw:true}); $('g6').style.transform=`scale(.8) rotate(-8deg)`;$('g6').style.transformOrigin='0 0';
+    const ht=t-S[5]-1.0; $('hearts').style.opacity=ht>0&&ht<2.4?1:0;
+    document.querySelectorAll('.ht').forEach(h=>{const i=+h.dataset.i;const k=back((ht-i*0.06)/0.4);h.style.opacity=k>0?1:0;h.style.transformBox='fill-box';h.style.transformOrigin='center';h.style.scale=Math.max(0,k);h.style.translate=`0 ${-ht*60}px`});
+    const sw=S[5]+2.55; $('c6a').style.opacity=t<sw?ease((t-S[5]-1.2)/0.2):0; $('c6b').style.opacity=t>=sw?1:0;
+    $('frost').style.opacity=t>sw&&t<B[6]?0.9*ease((t-sw)/0.4):0;
+  } else $('frost').style.opacity=0;
+  // ---- S7
+  if(vis('s7',B[6],B[7],t,'up')){
+    const k=ease((t-S[6])/1.6); $('sc').textContent=(9.5*k).toFixed(1);
+    for(let i=0;i<10;i++){const f=cl(9.5*k-i);$('sg'+i+'r').setAttribute('y',100-f*92)}
+    $('half').dataset.r='rotate(-3deg)'; pop('half',S[6]+2.2,t);
+    const st=S[6]+1.7; $('stamp').style.opacity=t>st?1:0; $('stamp').style.transform=`scale(${t>st?1+2*(1-ease((t-st)/0.25)):0}) rotate(-8deg)`;
+  }
+  // ---- S8
+  if(vis('s8',B[7],999,t,'up')){
+    $('next').style.transform=`scale(${back((t-S[7])/0.4)})`;
+    $('logo').style.transform=`scale(${back((t-S[7]-0.5)/0.5)})`;
+    $('reelL').style.transform=`rotate(${t*200}deg)`;$('reelL').style.transformOrigin='120px 175px';
+    $('reelR').style.transform=`rotate(${t*200}deg)`;$('reelR').style.transformOrigin='280px 175px';
+    $('c8').style.opacity=ease((t-S[7]-1.6)/0.25);
+  }
+  // cam bubble: Musica PIP in scenes 2-5,7,8
+  const camOn=(t>B[1]&&t<B[2])||(t>B[3]&&t<B[5]);
+  $('cam').style.opacity=camOn?1:0;
+  if(camOn) $('cam').innerHTML=musica({mouth:env,blink:bl,t,scale:0.6});
+};
+render(0);
+</script></body></html>
