@@ -1,0 +1,30 @@
+{
+ "lines": [
+  "Shooting stars aren't stars. They're space crumbs... making a dramatic exit.",
+  "The year's best show? The Geminids. December thirteen and fourteen.",
+  "Three. Up to a hundred and fifty an hour. More than your notifications. Almost.",
+  "Two. Thirty-five kilometres a second. Faster than you leave a pointless meeting.",
+  "One. They come from an asteroid. Phaethon. A rock that sheds like a cat.",
+  "Go somewhere dark after midnight... send this to your stargazing buddy.",
+  "And make a wish. Statistically... you get a hundred more tries."
+ ],
+ "durs": [
+  4.354,
+  3.769,
+  4.399,
+  4.426,
+  4.163,
+  3.61,
+  3.295
+ ],
+ "starts": [
+  0.2,
+  4.704,
+  8.623,
+  13.172,
+  17.748,
+  22.061,
+  25.821
+ ],
+ "total": 30.0
+}

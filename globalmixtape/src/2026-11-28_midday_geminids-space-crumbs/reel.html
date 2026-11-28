@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:800;src:url(node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2)}
+:root{--bg:#070B24;--cy:#5CF2FF;--au:#FFC93C;--pk:#FF4FA3;--wh:#F4F7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1a1f5c 0%,#0b0f33 45%,#070B24 100%)}
+canvas{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.big{font-family:Anton;color:var(--wh);text-transform:uppercase;line-height:.95;letter-spacing:1px}
+.body{font-family:Outfit;font-weight:600;color:var(--wh)}
+.c{position:absolute;left:120px;right:120px;text-align:center}
+.glow{text-shadow:0 0 30px rgba(92,242,255,.55)}
+.pill{display:inline-block;font-family:Outfit;font-weight:800;font-size:40px;padding:14px 30px;border-radius:60px;letter-spacing:2px}
+#wm{position:absolute;right:120px;top:285px;font-family:Outfit;font-weight:600;font-size:30px;color:rgba(244,247,255,.55)}
+#prog{position:absolute;left:120px;top:262px;height:8px;width:840px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk))}
+.num{font-family:Anton;font-size:400px;margin-top:50px;line-height:1;color:transparent;-webkit-text-stroke:6px var(--au);position:absolute;left:0;right:0;text-align:center}
+</style></head><body><div id="stage">
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="prog"><i id="pb"></i></div>
+
+<!-- S1 hook -->
+<div class="sc" id="s1">
+  <div class="c" style="top:330px"><span class="pill" style="background:var(--au);color:#141033">SAVE FOR DEC 13–14</span></div>
+  <div class="c big glow" id="s1a" style="top:520px;font-size:150px">Shooting<br>stars<br>aren't<br><span style="color:var(--cy)">stars.</span></div>
+  <div class="c body" id="s1b" style="top:1220px;font-size:66px">They're <b style="color:var(--pk);font-weight:800">space crumbs</b><br>making a dramatic exit.</div>
+</div>
+
+<!-- S2 Geminids -->
+<div class="sc" id="s2">
+  <div class="c body" style="top:360px;font-size:56px;color:var(--cy)">THE YEAR'S BEST SKY SHOW</div>
+  <div class="c big glow" id="s2a" style="top:470px;font-size:190px">The<br>Geminids</div>
+  <div id="cal" style="position:absolute;left:290px;top:930px;width:500px;height:420px;border-radius:40px;background:var(--wh);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+    <div style="height:110px;background:var(--pk);font-family:Outfit;font-weight:800;font-size:60px;color:#fff;text-align:center;line-height:110px">DECEMBER</div>
+    <div style="font-family:Anton;font-size:190px;color:#141033;text-align:center;line-height:240px">13–14</div>
+  </div>
+  <div class="c body" style="top:1400px;font-size:46px;opacity:.85">peak night · 2026</div>
+</div>
+
+<!-- S3 #3 -->
+<div class="sc" id="s3">
+  <div class="num" style="top:250px;opacity:.9">3</div>
+  <div class="c big" style="top:700px;font-size:110px">Up to</div>
+  <div class="c big glow" style="top:810px;font-size:250px;color:var(--cy)"><span id="cnt">0</span></div>
+  <div class="c big" style="top:1060px;font-size:96px">meteors / hour</div>
+  <div id="notif" style="position:absolute;left:170px;top:1220px;width:740px;padding:26px 34px;border-radius:34px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25)">
+    <div class="body" style="font-size:44px">🔔 Your phone: <b style="color:var(--au)">99+</b></div>
+    <div class="body" style="font-size:44px;margin-top:8px">☄️ The sky: <b style="color:var(--cy)">150</b>. Almost.</div>
+  </div>
+  <div class="c body" style="top:1470px;font-size:36px;opacity:.7">dark skies · city lights cut it to ~25–50</div>
+</div>
+
+<!-- S4 #2 -->
+<div class="sc" id="s4">
+  <div class="num" style="top:250px;opacity:.9">2</div>
+  <svg id="gauge" style="position:absolute;left:190px;top:640px" width="700" height="420" viewBox="0 0 700 420">
+    <path d="M60 380 A290 290 0 0 1 640 380" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="44" stroke-linecap="round"/>
+    <path id="garc" d="M60 380 A290 290 0 0 1 640 380" fill="none" stroke="url(#gg)" stroke-width="44" stroke-linecap="round" stroke-dasharray="911" stroke-dashoffset="911"/>
+    <defs><linearGradient id="gg"><stop offset="0" stop-color="#5CF2FF"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient></defs>
+    <g id="needle" transform="rotate(-90 350 380)"><rect x="344" y="130" width="12" height="250" rx="6" fill="#FFC93C"/><circle cx="350" cy="380" r="26" fill="#FFC93C"/></g>
+  </svg>
+  <div class="c big glow" style="top:1080px;font-size:200px;color:var(--wh)"><span id="kms">0</span> km/s</div>
+  <div class="c body" style="top:1300px;font-size:48px;color:var(--au)">≈ 126,000 km/h</div>
+  <div class="c body" style="top:1390px;font-size:44px;opacity:.85">faster than you leave a pointless meeting</div>
+</div>
+
+<!-- S5 #1 -->
+<div class="sc" id="s5">
+  <div class="num" style="top:250px;opacity:.9">1</div>
+  <div class="c body" style="top:690px;font-size:46px;opacity:.8">most showers: comets. this one?</div>
+  <div class="c big glow" style="top:770px;font-size:150px;color:var(--pk)">An asteroid.</div>
+  <svg id="rock" style="position:absolute;left:340px;top:960px" width="400" height="330" viewBox="0 0 400 330">
+    <path d="M110 80 L135 20 L165 75 Z M235 75 L265 20 L290 80 Z" fill="#8a84a8"/>
+    <path d="M70 170 C60 100 130 60 200 65 C290 60 345 110 335 185 C330 260 260 300 190 295 C110 292 75 240 70 170 Z" fill="#8a84a8"/>
+    <circle cx="150" cy="150" r="22" fill="#6c6690"/><circle cx="260" cy="210" r="30" fill="#6c6690"/><circle cx="190" cy="240" r="14" fill="#6c6690"/>
+    <circle cx="165" cy="175" r="9" fill="#141033"/><circle cx="235" cy="175" r="9" fill="#141033"/>
+    <path d="M185 200 Q200 212 215 200" stroke="#141033" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="c big" style="top:1310px;font-size:84px">3200 Phaethon</div>
+  <div class="c body" style="top:1420px;font-size:44px;color:var(--cy)">~6 km wide · sheds like a cat</div>
+</div>
+
+<!-- S6 go watch -->
+<div class="sc" id="s6">
+  <div class="c big glow" style="top:380px;font-size:150px">Go dark.<br><span style="color:var(--au)">Look up.</span></div>
+  <div class="c body" style="top:740px;font-size:56px">after midnight · best ~2 AM</div>
+  <div class="c body" style="top:830px;font-size:48px;color:var(--cy)">🌒 thin crescent moon sets early → zero excuses</div>
+  <svg style="position:absolute;left:0;top:1080px" width="1080" height="840" viewBox="0 0 1080 840">
+    <path d="M0 260 Q270 150 540 230 T1080 200 L1080 840 L0 840Z" fill="#040617"/>
+    <g fill="#040617"><circle cx="470" cy="180" r="26"/><rect x="448" y="200" width="44" height="80" rx="18"/><circle cx="600" cy="185" r="24"/><rect x="580" y="203" width="40" height="78" rx="16"/></g>
+  </svg>
+  <div class="c" style="top:1440px"><span class="pill" style="background:var(--pk);color:#fff">SEND TO YOUR STARGAZING BUDDY</span></div>
+</div>
+
+<!-- S7 end -->
+<div class="sc" id="s7">
+  <div class="c big glow" style="top:360px;font-size:130px">Make a wish.</div>
+  <div class="c body" style="top:530px;font-size:58px">Statistically, you get <b style="color:var(--au);font-weight:800">100 more tries</b>.</div>
+  <svg id="logo" style="position:absolute;left:340px;top:740px" width="400" height="270" viewBox="0 0 400 270">
+    <rect x="10" y="10" width="380" height="250" rx="30" fill="#141033" stroke="#5CF2FF" stroke-width="8"/>
+    <rect x="50" y="45" width="300" height="70" rx="12" fill="#FFC93C"/>
+    <text x="200" y="92" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="30" fill="#141033">GLOBAL MIXTAPE</text>
+    <g id="reelL"><circle cx="120" cy="175" r="48" fill="#1d6fd8"/><path d="M80 160 Q105 150 120 170 Q140 190 160 180 M85 195 Q110 185 130 200 M100 135 Q120 150 145 140" stroke="#3ddc84" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="120" cy="175" r="48" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g id="reelR"><circle cx="280" cy="175" r="48" fill="#1d6fd8"/><path d="M240 160 Q265 150 280 170 Q300 190 320 180 M245 195 Q270 185 290 200 M260 135 Q280 150 305 140" stroke="#3ddc84" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="280" cy="175" r="48" fill="none" stroke="#fff" stroke-width="4"/></g>
+  </svg>
+  <div class="c body" style="top:1080px;font-size:60px;font-weight:800">Follow <span style="color:var(--cy)">@theglobalmixtape</span></div>
+  <div class="c body" style="top:1170px;font-size:48px;opacity:.85">for your daily world mix</div>
+  <div class="c" style="top:1320px"><span class="pill" style="background:var(--au);color:#141033">SAVE FOR DEC 13–14</span></div>
+</div>
+
+<div id="wm">@theglobalmixtape</div>
+</div>
+<script>
+const V={"starts": [0.2, 4.704, 8.623, 13.172, 17.748, 22.061, 25.821], "total": 30.0};const S=V.starts,T=V.total;
+const ends=S.map((s,i)=>i<S.length-1?S[i+1]:T);
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const stars=[...Array(260)].map(()=>({x:R()*1080,y:R()*1920,r:R()*2.4+.4,p:R()*6}));
+const mets=[...Array(40)].map(()=>({t0:R()*30,x:R()*1300,y:R()*900-200,len:220+R()*260,sp:1600+R()*900,w:2+R()*3}));
+const E=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function sky(t,rate){
+  cx.clearRect(0,0,1080,1920);
+  for(const s of stars){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t*1.3+s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
+  cx.globalAlpha=1;
+  mets.forEach((m,i)=>{if(i>=rate)return;const cyc=1.4;let lt=((t-m.t0)%cyc+cyc)%cyc;if(lt>0.7)return;
+    const d=lt*m.sp,x=m.x-d*.8,y=m.y+d*.6;const a=1-lt/0.7;
+    const g=cx.createLinearGradient(x,y,x+m.len*.8,y-m.len*.6);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(.3,`rgba(92,242,255,${a*.6})`);g.addColorStop(1,'rgba(92,242,255,0)');
+    cx.strokeStyle=g;cx.lineWidth=m.w;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+m.len*.8,y-m.len*.6);cx.stroke()});
+}
+function show(id,t,a,b){const el=document.getElementById(id);const k=Math.min(E((t-a)/.3),E((b-t)/.25));el.style.opacity=k;
+  const z=1+.04*((t-a)/(b-a));const sx=Math.sin(t*9)*2,sy=Math.cos(t*7)*2;el.style.transform=`translate(${sx}px,${sy}px) scale(${z*(.94+.06*back((t-a)/.4))})`;return el.style.opacity>0}
+window.render=function(t){
+  const sc=S.findIndex((s,i)=>t>=s-0.2&&t<ends[i]-0.2+0.0001);
+  sky(t,[6,12,40,16,10,8,6][Math.max(sc,0)]);
+  document.getElementById('pb').style.width=(t/T*100)+'%';
+  for(let i=0;i<7;i++){const a=i==0?0:S[i]-0.2,b=i==6?T+1:S[i+1]-0.2;const el=document.getElementById('s'+(i+1));
+    if(t<a-0.01||t>b+0.01){el.style.opacity=0;continue}show('s'+(i+1),t,a,b)}
+  // per-scene motion
+  const a1=document.getElementById('s1a');a1.style.transform=`translateY(${(1-back((t-0.05)/.5))*120}px)`;
+  document.getElementById('s1b').style.opacity=E((t-S[0]-1.9)/.3);
+  document.getElementById('cal').style.transform=`rotate(${-6+6*back((t-S[1]-.6)/.5)}deg) scale(${back((t-S[1]-.5)/.5)})`;
+  document.getElementById('cnt').textContent=Math.round(150*E((t-S[2]-.4)/1.4));
+  document.getElementById('notif').style.transform=`translateX(${(1-back((t-S[2]-2.0)/.5))*900}px)`;
+  const g=E((t-S[3]-.2)/1.2);document.getElementById('garc').setAttribute('stroke-dashoffset',911*(1-g*.92));
+  document.getElementById('needle').setAttribute('transform',`rotate(${-90+g*160+Math.sin(t*40)*1.5*g} 350 380)`);
+  document.getElementById('kms').textContent=Math.round(35*g);
+  const rk=document.getElementById('rock');rk.style.transform=`translate(${Math.sin(t*2)*14}px,${Math.cos(t*1.6)*10}px) rotate(${Math.sin(t*1.3)*6}deg) scale(${back((t-S[4]-1.2)/.5)})`;
+  const ang=(t*90)%360;document.getElementById('reelL').setAttribute('transform',`rotate(${ang} 120 175)`);document.getElementById('reelR').setAttribute('transform',`rotate(${ang} 280 175)`);
+  document.getElementById('logo').style.transform=`scale(${back((t-S[6]-.3)/.5)})`;
+  // dust trail behind rock
+  if(t>S[4]&&t<ends[4]){for(let i=0;i<60;i++){const ph=(t*0.6+i/60)%1;const x=540-ph*520+Math.sin(i*3.1)*30,y=1125+ph*260+Math.cos(i*2.3)*40;cx.globalAlpha=(1-ph)*.8;cx.fillStyle=i%3?'#c9c3e6':'#5CF2FF';cx.beginPath();cx.arc(x,y,5*(1-ph)+1,0,7);cx.fill()}cx.globalAlpha=1}
+};
+</script></body></html>
